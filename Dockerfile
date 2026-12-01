@@ -7,7 +7,7 @@ COPY web/ ./
 RUN npm run build
 
 # 2. La API (.NET 10), con el front dentro.
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS api
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS api
 WORKDIR /src
 COPY global.json Directory.Build.props Directory.Packages.props ./
 COPY src/Sga.Dominio/Sga.Dominio.csproj src/Sga.Dominio/
