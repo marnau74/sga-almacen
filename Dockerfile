@@ -22,7 +22,7 @@ COPY --from=web /src/src/Sga.Api/wwwroot src/Sga.Api/wwwroot
 RUN dotnet publish src/Sga.Api/Sga.Api.csproj -c Release -o /publicado --no-restore
 
 # 3. Solo lo necesario para ejecutar, sin privilegios.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
 COPY --from=api /publicado ./
 USER $APP_UID
